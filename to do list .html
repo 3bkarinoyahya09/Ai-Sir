@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="title">قائمة المهام</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6f9ff;
+            color: #0f172a;
+            margin: 0;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        nav {
+            background: #2563eb;
+            color: white;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        nav .actions button,
+        nav .back-btn {
+            padding: 8px 10px;
+            margin-left: 8px;
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            background-color: #3b82f6;
+            color: #fff;
+            font-weight: bold;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        nav .actions button:hover,
+        nav .back-btn:hover {
+            transform: scale(1.05);
+            background-color: #2563eb;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: rgba(0, 0, 0, 0.05);
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+            word-break: break-word;
+        }
+
+        li.done {
+            text-decoration: line-through;
+            color: gray;
+        }
+
+        li button {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        body.dark {
+            background: #0f172a;
+            color: #f6f9ff;
+        }
+
+        body.dark li {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark nav {
+            background: #1e3a8a;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                max-width: 98vw;
+                padding: 10px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 8px;
+                padding: 10px 6vw;
+            }
+
+            nav a {
+                font-size: 15px;
+                margin: 0 6px;
+            }
+
+            nav .actions button,
+            nav .back-btn {
+                font-size: 14px;
+                padding: 7px 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div>
+            <a href="comments.html">Comments</a>
+            <a href="about.html">About Us</a>
+            <a href="sign in.html">Sign In</a>
+            <a href="to do list .html">To Do List</a>
+            <a href="index.html">main</a>
+            <a href="games.html">games</a>
+            <button class="back-btn" type="button" onclick="goBack()">← رجوع</button>
+        </div>
+        <div class="actions">
+            <button id="langBtn" type="button">English</button>
+            <button id="themeBtn" type="button">🌙 الوضع الليلي</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2 id="listTitle">أضف مهمة جديدة</h2>
+        <div style="display:flex; gap:5px;">
+            <input type="text" id="taskInput" placeholder="أدخل المهمة..." style="flex:1; padding:8px;">
+            <button id="addBtn" type="button">إضافة</button>
+        </div>
+        <ul id="taskList"></ul>
+        <button id="clearBtn" type="button" style="background:#1e3a8a; color:white; width:100%; margin-top:10px;">مسح
+            الكل</button>
+    </div>
+
+    <script>
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+        let lang = localStorage.getItem("lang") || "ar";
+        let theme = localStorage.getItem("theme") || "light";
+
+        const translations = {
+            ar: {
+                title: "قائمة المهام",
+                listTitle: "أضف مهمة جديدة",
+                placeholder: "أدخل المهمة...",
+                addBtn: "إضافة",
+                clearBtn: "مسح الكل",
+                darkMode: "🌙 الوضع الليلي",
+                lightMode: "☀️ الوضع الفاتح",
+                back: "← رجوع",
+                delete: "حذف"
+            },
+            en: {
+                title: "To-Do List",
+                listTitle: "Add New Task",
+                placeholder: "Enter task...",
+                addBtn: "Add",
+                clearBtn: "Clear All",
+                darkMode: "🌙 Dark Mode",
+                lightMode: "☀️ Light Mode",
+                back: "← Back",
+                delete: "Delete"
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (theme === "dark") document.body.classList.add("dark");
+            applyLanguage();
+            renderTasks();
+            updateThemeButton();
+        });
+
+        function applyLanguage() {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+            document.getElementById("title").textContent = translations[lang].title;
+            document.getElementById("listTitle").textContent = translations[lang].listTitle;
+            document.getElementById("taskInput").placeholder = translations[lang].placeholder;
+            document.getElementById("addBtn").textContent = translations[lang].addBtn;
+            document.getElementById("clearBtn").textContent = translations[lang].clearBtn;
+            document.getElementById("langBtn").textContent = lang === "ar" ? "English" : "العربية";
+            document.querySelector(".back-btn").textContent = translations[lang].back;
+            updateThemeButton();
+            localStorage.setItem("lang", lang);
+            renderTasks(); // إعادة بناء المهام لتحديث الأزرار
+        }
+
+        document.getElementById("langBtn").onclick = function () {
+            lang = (lang === "ar") ? "en" : "ar";
+            applyLanguage();
+        };
+
+        function updateThemeButton() {
+            document.getElementById("themeBtn").textContent =
+                document.body.classList.contains("dark") ?
+                    translations[lang].lightMode : translations[lang].darkMode;
+        }
+
+        document.getElementById("themeBtn").onclick = function () {
+            document.body.classList.toggle("dark");
+            theme = document.body.classList.contains("dark") ? "dark" : "light";
+            localStorage.setItem("theme", theme);
+            updateThemeButton();
+        };
+
+        document.getElementById("addBtn").onclick = addTask;
+        document.getElementById("clearBtn").onclick = clearTasks;
+
+        function addTask() {
+            const input = document.getElementById("taskInput");
+            const text = input.value.trim();
+            if (!text) return;
+            if (tasks.some(t => t.text === text)) return;
+            const task = { text, done: false };
+            tasks.push(task);
+            saveTasks();
+            renderTasks();
+            input.value = "";
+        }
+
+        function renderTasks() {
+            const ul = document.getElementById("taskList");
+            ul.innerHTML = "";
+            tasks.forEach(task => {
+                const li = document.createElement("li");
+                li.textContent = task.text;
+                if (task.done) li.classList.add("done");
+
+                li.addEventListener("click", (e) => {
+                    if (e.target.tagName.toLowerCase() !== "button") {
+                        task.done = !task.done;
+                        saveTasks();
+                        renderTasks();
+                    }
+                });
+
+                const btn = document.createElement("button");
+                btn.textContent = "✖";
+                btn.title = translations[lang].delete;
+                btn.onclick = function (e) {
+                    e.stopPropagation();
+                    tasks = tasks.filter(t => t !== task);
+                    saveTasks();
+                    renderTasks();
+                };
+
+                li.appendChild(btn);
+                ul.appendChild(li);
+            });
+        }
+
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function clearTasks() {
+            tasks = [];
+            saveTasks();
+            renderTasks();
+        }
+
+        function goBack() {
+            history.back();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    :root {
+      --bg-color: #f6f9ff;
+      --text-color: #0f172a;
+      --nav-bg: #2563eb;
+      --btn-bg: #3b82f6;
+      --btn-text: white;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      margin: 0;
+      padding: 0;
+      transition: all 0.3s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--nav-bg);
+      padding: 10px;
+      color: white;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .content {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .buttons {
+      margin-top: 50px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 10px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .dark-mode {
+      --bg-color: #1e293b;
+      --text-color: #f1f5f9;
+      --nav-bg: #0f172a;
+      --btn-bg: #334155;
+      --btn-text: #f1f5f9;
+    }
+
+    :root {
+      --nav-bg: #2563eb;
+      --btn-bg: #3b82f6;
+      --btn-text: #ffffff;
+      --text-color: #0f172a;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--nav-bg);
+      padding: 12px 16px;
+      color: #fff;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav .actions button,
+    nav .back-btn {
+      padding: 8px 10px;
+      margin-left: 8px;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: bold;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    nav .actions button:hover,
+    nav .back-btn:hover {
+      transform: scale(1.05);
+      background-color: #2563eb;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div>
+      <a href="comments.html">Comments</a>
+      <a href="about.html">About Us</a>
+      <a href="sign in.html">Sign In</a>
+      <a href="to do list .html">To Do List</a>
+      <a href="index.html">main</a>
+      <a href="games.html">games</a>
+      <!-- زرار العودة -->
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div class="actions">
+      <button onclick="toggleLanguage()">🌐</button>
+      <button onclick="toggleMode()">🌓</button>
+    </div>
+  </nav>
+</body>
+
+</html>

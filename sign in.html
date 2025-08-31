@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign In | تسجيل الدخول</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #007bff;
+      --primary-600: #0056b3;
+      --bg: #f6f9ff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #6b7280;
+      --glass: rgba(255, 255, 255, 0.6);
+      --radius-md: 12px;
+      --nav-bg: #2563eb;
+      --btn-bg: #3b82f6;
+      --btn-text: #ffffff;
+    }
+
+    body.dark {
+      --bg: #0b0b0d;
+      --card: #0f1720;
+      --text: #e6eef8;
+      --muted: #9aa4b2;
+      --glass: rgba(255, 255, 255, 0.04);
+      --nav-bg: #181f2e;
+      --btn-bg: #3b82f6;
+      --btn-text: #e6eef8;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1000px 400px at 10% 10%, rgba(0, 123, 255, 0.06), transparent),
+        linear-gradient(180deg, var(--bg), var(--bg));
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background .25s, color .25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--nav-bg);
+      padding: 12px 16px;
+      color: #fff;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 700
+    }
+
+    .brand .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-600));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 700
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav .actions button,
+    nav .back-btn {
+      padding: 8px 10px;
+      margin-left: 8px;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: bold;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    nav .actions button:hover,
+    nav .back-btn:hover {
+      transform: scale(1.05);
+      background-color: #2563eb;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .hamburger {
+      display: none;
+      background: transparent;
+      border: 0;
+      padding: 6px;
+      cursor: pointer
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 16px
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 30px
+    }
+
+    .card {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 24px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.3));
+      box-shadow: 0 18px 50px rgba(2, 6, 23, 0.12);
+      backdrop-filter: blur(6px);
+    }
+
+    body.dark .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      box-shadow: 0 12px 40px rgba(2, 6, 23, 0.35);
+    }
+
+    .hero {
+      padding: 28px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 28px
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    form {
+      padding: 20px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.65)
+    }
+
+    body.dark form {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600
+    }
+
+    .input {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+    }
+
+    .input input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      outline: none;
+      background: var(--card);
+      transition: box-shadow .15s, border-color .15s;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    body.dark .input input {
+      background: #0b0b0b;
+      border: 1px solid rgba(255, 255, 255, 0.04)
+    }
+
+    .input input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(0, 123, 255, 0.08)
+    }
+
+    .input .eye {
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent
+    }
+
+    .row {
+      display: flex;
+      gap: 10px
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px
+    }
+
+    .submit {
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted)
+    }
+
+    [dir="rtl"] .nav-links {
+      flex-direction: row-reverse
+    }
+
+    [dir="rtl"] .input {
+      flex-direction: row-reverse
+    }
+
+    [dir="rtl"] .brand {
+      direction: rtl
+    }
+
+    @media (max-width:900px) {
+      .card {
+        grid-template-columns: 1fr;
+        max-width: 760px
+      }
+
+      .hero {
+        order: 2
+      }
+
+      form {
+        order: 1
+      }
+    }
+
+    @media (max-width:700px) {
+      nav {
+        padding: 8px 12px
+      }
+
+      .card {
+        padding: 18px
+      }
+
+      .brand .logo {
+        width: 34px;
+        height: 34px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="brand" aria-label="brand">
+      <div class="logo">AI</div>
+      <div class="brand-text">
+        <div style="font-size:14px">AI Sir</div>
+        <div style="font-size:12px;color:var(--muted)">Dashboard</div>
+      </div>
+    </div>
+    <div>
+      <a href="comments.html">Comments</a>
+      <a href="about.html">About Us</a>
+      <a href="sign in.html">Sign In</a>
+      <a href="to do list .html">To Do List</a>
+      <a href="index.html">main</a>
+      <a href="games.html">games</a>
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div class="actions">
+      <button id="langBtn" type="button">عربي</button>
+      <button id="modeBtn" type="button">🌙 Dark</button>
+    </div>
+  </nav>
+
+  <main>
+    <div class="card" role="region" aria-label="sign in card">
+      <section class="hero" aria-hidden="false">
+        <h1 data-en="Welcome back!" data-ar="أهلاً بعودتك!">Welcome back!</h1>
+        <p data-en="Sign in to continue to your dashboard and manage your projects."
+          data-ar="سجل الدخول للانتقال إلى لوحة التحكم وإدارة مشاريعك.">
+          Sign in to continue to your dashboard and manage your projects.
+        </p>
+        <p class="small" style="margin-top:8px" data-en="Need an account? Sign up is quick and free."
+          data-ar="تحتاج حساب؟ التسجيل سريع ومجاني.">
+          Need an account? Sign up is quick and free.
+        </p>
+      </section>
+
+      <form id="signForm" aria-label="sign in form" autocomplete="on">
+        <div class="form-grid">
+          <div>
+            <label for="username" data-en="Username" data-ar="اسم المستخدم">Username</label>
+            <div class="input">
+              <input id="username" name="username" type="text" placeholder="Enter username" autocomplete="username" />
+              <button type="button" class="icon-btn" title="user icon" aria-hidden="true">👤</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="password" data-en="Password" data-ar="كلمة المرور">Password</label>
+            <div class="input">
+              <input id="password" name="password" type="password" placeholder="Enter password"
+                autocomplete="current-password" />
+              <button type="button" class="eye" id="togglePwd" title="Show/hide password">👁️</button>
+            </div>
+          </div>
+
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <label class="remember"><input id="remember" type="checkbox" /> <span data-en="Remember me"
+                data-ar="تذكرني">Remember me</span></label>
+            <a href="#" class="small" data-en="Forgot?" data-ar="نسيت؟">Forgot?</a>
+          </div>
+
+          <div>
+            <button type="submit" class="submit" data-en="Sign In" data-ar="تسجيل الدخول">Sign In</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    // elements
+    const langBtn = document.getElementById('langBtn');
+    const modeBtn = document.getElementById('modeBtn');
+    const btnTogglePwd = document.getElementById('togglePwd');
+    const pwdInput = document.getElementById('password');
+    const form = document.getElementById('signForm');
+    const usernameInput = document.getElementById('username');
+    const rememberCheckbox = document.getElementById('remember');
+
+    let lang = localStorage.getItem('lang') || 'en'; // 'en' or 'ar'
+    let dark = localStorage.getItem('dark') === 'true';
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const txt = el.getAttribute(`data-${lang}`);
+        if (txt !== null) el.textContent = txt;
+      });
+      langBtn.textContent = (lang === 'en') ? 'عربي' : 'English';
+      updateModeLabel();
+    }
+
+    function applyMode() {
+      document.body.classList.toggle('dark', dark);
+      updateModeLabel();
+    }
+    function updateModeLabel() {
+      modeBtn.textContent = dark ? (lang === 'en' ? '🌤 Light' : '☀️ الوضع الفاتح') : (lang === 'en' ? '🌙 Dark' : '🌙 الوضع الليلي');
+    }
+
+    langBtn.addEventListener('click', () => {
+      lang = (lang === 'en') ? 'ar' : 'en';
+      localStorage.setItem('lang', lang);
+      applyLang();
+    });
+    modeBtn.addEventListener('click', () => {
+      dark = !dark;
+      localStorage.setItem('dark', dark);
+      applyMode();
+    });
+
+    btnTogglePwd.addEventListener('click', () => {
+      const t = pwdInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      pwdInput.setAttribute('type', t);
+      btnTogglePwd.textContent = (t === 'text') ? '🙈' : '👁️';
+    });
+
+    // remember username if checked
+    (function loadRemember() {
+      const savedUser = localStorage.getItem('savedUser');
+      const savedRemember = localStorage.getItem('savedRemember') === 'true';
+      if (savedUser) {
+        usernameInput.value = savedUser;
+        rememberCheckbox.checked = savedRemember;
+      }
+    })();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim();
+      const password = pwdInput.value;
+      const remember = rememberCheckbox.checked;
+      if (!username || !password) {
+        alert(lang === 'en' ? 'Please fill username and password.' : 'من فضلك املأ اسم المستخدم وكلمة المرور.');
+        return;
+      }
+      if (remember) {
+        localStorage.setItem('savedUser', username);
+        localStorage.setItem('savedRemember', 'true');
+      } else {
+        localStorage.removeItem('savedUser');
+        localStorage.setItem('savedRemember', 'false');
+      }
+      alert((lang === 'en' ? 'Signed in as ' : 'تم تسجيل الدخول باسم ') + username);
+      pwdInput.value = '';
+    });
+
+    function goBack() {
+      history.back();
+    }
+
+    applyLang();
+    applyMode();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,717 @@
+<!-- <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>صفحة التعليقات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #f6f9ff;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --glass: rgba(255,255,255,0.6);
+      --text: #0f172a;
+      --shadow: 0 8px 30px rgba(15,23,42,0.08);
+      --radius: 14px;
+      --success: #10b981;
+      --glass-2: rgba(255,255,255,0.85);
+    }
+    :root.dark {
+      --bg: #101624;
+      --card: #181f2e;
+      --muted: #b6c2d6;
+      --accent: #3b82f6;
+      --accent-2: #a78bfa;
+      --glass: rgba(24,31,46,0.7);
+      --text: #e6eef8;
+      --shadow: 0 8px 30px rgba(0,0,0,0.18);
+      --glass-2: rgba(24,31,46,0.92);
+    }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding: 0;
+      transition: all .25s ease;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+      padding: 28px 16px 16px 16px;
+    }
+    header.appbar {
+      grid-column: 1/-1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-weight: 800; color: white;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow: var(--shadow);
+      font-size: 1.5rem;
+    }
+    h1 { font-size: 20px; margin: 0 }
+    p.lead { margin: 0; color: var(--muted) }
+
+    .main {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      min-height: 400px;
+      animation: popUp .28s ease;
+      width: 100%;
+    }
+    :root.dark .main {
+      background: var(--card);
+    }
+    .composer { display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+    .avatar-sm {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg,var(--accent-2),var(--accent));
+      color: white; display: grid; place-items: center;
+      font-weight: 700; font-size: 1.2rem;
+    }
+    .avatar-img { width: 48px; height: 48px; border-radius: 12px; object-fit: cover }
+    .composer-box { flex: 1; min-width: 200px; }
+    .composer-box textarea {
+      width: 100%; min-height: 92px;
+      border-radius: 12px; padding: 12px;
+      border: 1px solid #e6eefc;
+      resize: vertical; font-size: 14px;
+      background: var(--card); color: var(--text);
+      transition: border .2s;
+    }
+    .composer-box textarea:focus { border-color: var(--accent); outline: none; }
+    .composer-actions {
+      display: flex; justify-content: space-between; align-items: center; margin-top: 10px; flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      background: var(--accent);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background .2s;
+    }
+    .btn:hover { background: var(--accent-2); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(37,99,235,0.12);
+    }
+    :root.dark .btn.ghost {
+      color: var(--muted);
+      border-color: rgba(148,163,184,0.3);
+    }
+    .sidebar {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .stats { display: flex; gap: 12px }
+    .stat {
+      flex: 1;
+      background: linear-gradient(180deg,rgba(255,255,255,0.7),var(--glass));
+      padding: 12px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    :root.dark .stat { background: rgba(255,255,255,0.05); }
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.1);
+      color: var(--accent);
+      font-weight: 700;
+      margin: 4px 4px 0 0;
+      font-size: 13px;
+    }
+    :root.dark .tag {
+      background: rgba(124,58,237,0.2);
+      color: var(--accent-2);
+    }
+    .comments { margin-top: 18px; display: flex; flex-direction: column; gap: 12px }
+    .comment {
+      display: flex; gap: 12px;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(15,23,42,0.03);
+      align-items: flex-start;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      flex-wrap: wrap;
+    }
+    :root.dark .comment {
+      background: var(--card);
+      border-color: rgba(148,163,184,0.15);
+    }
+    .comment .meta { font-size: 13px; color: var(--muted) }
+    .comment .content { font-size: 15px; margin-top: 6px }
+    .comment-actions { display: flex; gap: 8px; align-items: center; margin-top: 8px }
+    .action {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 6px 10px; border-radius: 999px;
+      background: rgba(15,23,42,0.03); cursor: pointer; font-weight: 600;
+      border: none;
+    }
+    .action.liked {
+      background: linear-gradient(90deg, rgba(124,58,237,0.12), rgba(37,99,235,0.12));
+      color: var(--accent-2)
+    }
+    .replies { margin-left: 60px; margin-top: 10px; display: flex; flex-direction: column; gap: 10px }
+    .reply { display: flex; gap: 10px }
+    .muted { color: var(--muted) }
+    .time { font-size: 12px }
+    .empty { padding: 40px 10px; text-align: center; color: var(--muted) }
+    .menu { position: relative }
+    .menu-btn {
+      background: transparent; border: none; cursor: pointer; padding: 6px; border-radius: 8px
+    }
+    .menu-panel {
+      position: absolute; right: 0; top: 28px;
+      background: var(--card);
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.12);
+      overflow: hidden;
+      min-width: 160px;
+      z-index: 40;
+    }
+    .menu-panel button {
+      display: block; width: 100%; text-align: left; padding: 10px 12px; border: none; background: transparent; cursor: pointer
+    }
+    .menu-panel button:hover { background: rgba(15,23,42,0.03) }
+    .uploader { display: flex; gap: 8px; align-items: center }
+    input[type=file] { display: none }
+    .fake-file {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed rgba(15,23,42,0.06);
+      cursor: pointer;
+      font-size: 13px;
+      background: #f3f6fa;
+      color: var(--accent);
+      transition: background .2s;
+    }
+    .fake-file:hover { background: #e6eefc; }
+    /* Responsive */
+    @media (max-width: 1100px) {
+      .wrap { grid-template-columns: 1fr; }
+      .sidebar { margin-top: 24px; }
+    }
+    @media (max-width: 700px) {
+      .wrap { padding: 8px; }
+      .main, .sidebar { padding: 8px; border-radius: 8px; }
+      header.appbar { flex-direction: column; gap: 8px; align-items: flex-start; }
+      .brand { gap: 8px; }
+      .replies { margin-left: 0; }
+      .comment, .reply { flex-direction: column; align-items: flex-start; }
+      .composer { flex-direction: column; align-items: stretch; }
+    }
+    @media (max-width: 400px) {
+      .logo { width: 36px; height: 36px; font-size: 1rem; }
+      .avatar-sm, .avatar-img { width: 36px; height: 36px; font-size: 1rem; }
+      .main, .sidebar { padding: 4px; }
+    }
+    /* Animation */
+    @keyframes popUp { from { opacity: 0; transform: translateY(8px) scale(.995) } to { opacity: 1; transform: none } }
+  <style>
+  :root{
+    --nav-bg:#2563eb;
+    --btn-bg:#3b82f6;
+    --btn-text:#ffffff;
+    --text-color:#0f172a;
+  }
+
+  nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background-color:var(--nav-bg);
+    padding:12px 16px;
+    color:#fff;
+  }
+
+  nav a{
+    color:#fff;
+    text-decoration:none;
+    margin:0 10px;
+    font-weight:bold;
+  }
+  nav a:hover{ text-decoration:underline; }
+
+  nav .actions button, nav .back-btn{
+    padding:8px 10px;
+    margin-left:8px;
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+    background-color:var(--btn-bg);
+    color:var(--btn-text);
+    font-weight:bold;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  nav .actions button:hover, nav .back-btn:hover{
+    transform: scale(1.05);
+    background-color:#2563eb;
+  }
+  </style>
+</head>
+<body>
+  <nav>
+  <div>
+    <a href="comments.html">Comments</a>
+    <a href="about.html">About Us</a>
+    <a href="sign-in.html">Sign In</a>
+    <a href="to do list .html">To Do List</a>
+    <a href="games.html">Games</a>
+    <!-- زرار العودة -->
+<button class="back-btn" onclick="goBack()">← Back</button>
+</div>
+<div class="actions">
+  <button onclick="toggleLanguage()">🌐</button>
+  <button onclick="toggleMode()">🌓</button>
+</div>
+</nav>
+<div class="wrap">
+  <header class="appbar">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <h1 id="title">صفحة التعليقات</h1>
+        <p class="lead" id="subtitle">شارك رأيك، وكن جزءًا من المحادثة</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn ghost" onclick="showProfile()" id="profileBtn">الملف الشخصي</button>
+      <button class="btn" onclick="toggleMode()" id="modeBtn">🌓</button>
+      <button class="btn ghost" onclick="toggleLang()" id="langBtn">English</button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="composer" aria-label="Add a comment">
+      <div id="avatarWrap">
+        <img id="userAvatarImg" class="avatar-img" src="" alt="avatar" hidden>
+        <div id="userAvatar" class="avatar-sm">Y</div>
+      </div>
+      <div class="composer-box">
+        <textarea id="commentText" placeholder="اكتب تعليقك هنا..." aria-label="comment text"></textarea>
+        <div class="composer-actions">
+          <div style="display:flex;gap:8px;align-items:center">
+            <label class="fake-file" for="avatarUpload" id="uploadLabel">رفع صورة</label>
+            <input type="file" id="avatarUpload" accept="image/*">
+            <button class="btn" id="postBtn">إرسال</button>
+            <button class="btn ghost" id="clearBtn">مسح</button>
+          </div>
+          <div class="muted" id="charCount">0 / 500</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="comments" id="commentsArea"></section>
+    <div id="empty" class="empty" hidden>
+      <h3>لا توجد تعليقات بعد</h3>
+      <p class="muted">كن أول من يشارك رأيه.</p>
+    </div>
+  </main>
+
+  <aside class="sidebar">
+    <div class="stats">
+      <div class="stat">
+        <h3 id="count">0</h3>
+        <div class="muted" id="commentsLabel">تعليقات</div>
+      </div>
+      <div class="stat">
+        <h3 id="active">0</h3>
+        <div class="muted" id="activeLabel">نشط اليوم</div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="muted" id="tagsLabel">الوسوم</div>
+      <div style="margin-top:8px">
+        <span class="tag" id="tag1">ملاحظات</span>
+        <span class="tag" id="tag2">مشكلة</span>
+        <span class="tag" id="tag3">فكرة</span>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <div class="muted" id="tipsLabel">نصائح</div>
+      <ul style="margin:8px 0 0 16px;color:var(--muted)" id="tipsList">
+        <li>حافظ على الاحترام</li>
+        <li>كن واضحًا ومختصرًا</li>
+        <li>استخدم الردود للمتابعة</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<!-- Profile / Login modal (simple demo) -->
+<div id="profileModal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:80">
+  <div
+    style="background:var(--glass-2);backdrop-filter: blur(6px);padding:18px;border-radius:12px;min-width:320px;box-shadow:var(--shadow)">
+    <h3 id="profileTitle">الملف الشخصي</h3>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div id="profileAvatarWrap">
+        <div class="avatar-sm">Y</div>
+      </div>
+      <div style="flex:1">
+        <input id="profileName" placeholder="اسمك"
+          style="width:100%;padding:8px;border-radius:8px;border:1px solid #e6eefc">
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center">
+          <label class="fake-file" for="profilePic" id="profilePicLabel">تغيير الصورة</label>
+          <input type="file" id="profilePic" accept="image/*">
+          <button class="btn" id="saveProfile">حفظ</button>
+          <button class="btn ghost" onclick="closeProfile()" id="closeProfileBtn">إغلاق</button>
+        </div>
+        <p class="muted" style="margin-top:8px;font-size:13px" id="profileNote">يمكنك أيضًا تسجيل الدخول عبر API
+          (تجريبي).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- Simple comments system stored in localStorage with avatars and simple auth demo ---
+  const STORAGE_KEY = 'fakhmah_comments_v2';
+  const MAX_CHARS = 500;
+
+  // Very simple currentUser object for demo; replace with real auth in production
+  let currentUser = { id: 'u_you', name: 'You', avatar: null, admin: false };
+
+  let state = { comments: [], lang: 'en', dark: false };
+
+  const $ = id => document.getElementById(id);
+
+  function save() {
+    const payload = { ...state, currentUser };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = { ...state, ...parsed };
+        if (parsed.currentUser) currentUser = parsed.currentUser;
+        if (state.dark) document.documentElement.classList.add('dark');
+        else document.documentElement.classList.remove('dark');
+      }
+    } catch (e) { console.warn(e) }
+  }
+
+  function genId() { return 'c_' + Math.random().toString(36).slice(2, 9); }
+
+  function seed() {
+    if (state.comments.length) return; state.comments = [
+      { id: genId(), userId: 'u_mariam', name: 'Mariam', avatar: null, text: 'Great article! Learned a lot — thanks.', ts: Date.now() - 3600 * 1000 * 6, likes: 3, replies: [] },
+      { id: genId(), userId: 'u_omar', name: 'Omar', avatar: null, text: 'I found a small bug on mobile nav, will send screenshot.', ts: Date.now() - 3600 * 1000 * 2, likes: 1, replies: [{ id: genId(), userId: 'u_admin', name: 'Admin', avatar: null, text: 'Thanks Omar — please attach it.', ts: Date.now() - 3600 * 1000, likes: 0 }] }]; save();
+  }
+
+  // Avatar upload helpers (store base64 locally for demo)
+  function readFileAsDataURL(file) { return new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file); }) }
+
+  // Rendering
+  function render() {
+    const area = $('commentsArea'); area.innerHTML = '';
+    const comments = (state.comments || []).slice().sort((a, b) => b.ts - a.ts);
+    $('count').textContent = comments.length;
+    $('active').textContent = comments.filter(c => Date.now() - c.ts < 1000 * 60 * 60 * 24).length;
+    if (comments.length === 0) { $('empty').hidden = false; return } else { $('empty').hidden = true }
+
+    for (const c of comments) {
+      const el = document.createElement('article'); el.className = 'comment';
+      // comment header
+      el.innerHTML = `
+          <div style="width:56px">
+            ${c.avatar ? `<img src="${c.avatar}" class="avatar-img" alt="avatar">` : `<div class="avatar-sm">${escapeHtml((c.name || '')[0] || '?')}</div>`}
+          </div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <div style="font-weight:800">${escapeHtml(c.name || 'Anonymous')}</div>
+                <div class="meta time">${timeAgo(c.ts)}</div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center">
+                <button class="action" onclick="toggleLike('${c.id}', this)">❤️ ${c.likes || 0}</button>
+                <button class="btn ghost" onclick="tryDeleteComment('${c.id}')">مسح</button>
+                <div class="menu">
+                  <button class="menu-btn" onclick="toggleMenu(event, '${c.id}')">⋯</button>
+                  <div class="menu-panel" id="menu_${c.id}" style="display:none">
+                    <button onclick="openReply('${c.id}', this)">Reply</button>
+                    <button onclick="shareComment('${c.id}')">Share</button>
+                    <button onclick="tryDeleteComment('${c.id}')">Delete</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="content">${escapeHtml(c.text)}</div>
+            <div class="replies" id="replies_${c.id}"></div>
+          </div>
+        `;
+      area.appendChild(el);
+
+      const replyContainer = $('replies_' + c.id);
+      if (c.replies && c.replies.length) {
+        for (const r of c.replies) {
+          const re = document.createElement('div'); re.className = 'reply';
+          re.innerHTML = `
+              <div style="width:56px">
+                ${r.avatar ? `<img src="${r.avatar}" class="avatar-img" alt="avatar">` : `<div class="avatar-sm">${escapeHtml((r.name || '')[0] || '?')}</div>`}
+              </div>
+              <div style="flex:1">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div>
+                    <div style="font-weight:800">${escapeHtml(r.name || 'Anonymous')}</div>
+                    <div class="meta time">${timeAgo(r.ts)}</div>
+                  </div>
+                  <div style="display:flex;gap:8px;align-items:center">
+                    <button class="action" onclick="toggleLike('${r.id}', this)">❤️ ${r.likes || 0}</button>
+                    <div class="menu">
+                      <button class="menu-btn" onclick="toggleMenu(event, '${r.id}')">⋯</button>
+                      <div class="menu-panel" id="menu_${r.id}" style="display:none">
+                        <button onclick="openReply('${r.id}', this)">Reply</button>
+                        <button onclick="shareComment('${r.id}')">Share</button>
+                        <button onclick="tryDeleteComment('${r.id}')">Delete</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="content">${escapeHtml(r.text)}</div>
+              </div>
+            `;
+          replyContainer.appendChild(re);
+        }
+      }
+    }
+  }
+
+  // الوقت المنقضي
+  function timeAgo(ts) {
+    const diff = Math.floor((Date.now() - ts) / 1000);
+    if (diff < 60) return `${diff} ثواني`;
+    const minutes = Math.floor(diff / 60);
+    if (minutes < 60) return `${minutes} دقائق`;
+    const hours = Math.floor(diff / 3600);
+    if (hours < 24) return `${hours} ساعات`;
+    const days = Math.floor(diff / 86400);
+    return `${days} أيام`;
+  }
+
+  // HTML خاصية الهروب
+  function escapeHtml(html) {
+    const text = document.createElement('textarea');
+    text.textContent = html;
+    return text.innerHTML;
+  }
+
+  // القائمة المنسدلة
+  function toggleMenu(e, id) {
+    e.stopPropagation();
+    const panel = $('menu_' + id);
+    const isVisible = panel.style.display === 'block';
+    closeAllMenus();
+    if (!isVisible) panel.style.display = 'block';
+  }
+  function closeAllMenus() {
+    const panels = document.querySelectorAll('.menu-panel');
+    for (const p of panels) p.style.display = 'none';
+  }
+  document.addEventListener('click', closeAllMenus);
+
+  // الإعجابات
+  function toggleLike(id, btn) {
+    const comment = state.comments.find(c => c.id === id);
+    if (!comment) return;
+    const hasLiked = btn.classList.contains('liked');
+    if (hasLiked) {
+      btn.classList.remove('liked');
+      comment.likes = (comment.likes || 0) - 1;
+    } else {
+      btn.classList.add('liked');
+      comment.likes = (comment.likes || 0) + 1;
+    }
+    save();
+    render();
+  }
+
+  // الردود
+  function openReply(id, btn) {
+    const comment = state.comments.find(c => c.id === id);
+    if (!comment) return;
+    const el = document.createElement('div');
+    el.className = 'reply-box';
+    el.innerHTML = `
+        <textarea placeholder="اكتب ردك هنا..." style="width:100%;min-height:40px;border-radius:10px;padding:10px;border:1px solid #e6eefc"></textarea>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button class="btn" onclick="postReply('${id}', this)">إرسال</button>
+          <button class="btn ghost" onclick="this.closest('.reply-box').remove()">إلغاء</button>
+        </div>
+      `;
+    btn.closest('.comment').querySelector('.replies').appendChild(el);
+    btn.closest('.comment').querySelector('.reply-box')?.remove();
+    render();
+  }
+  function postReply(id, btn) {
+    const comment = state.comments.find(c => c.id === id);
+    if (!comment) return;
+    const text = btn.closest('.reply-box').querySelector('textarea').value;
+    if (!text) return;
+    const newReply = { id: genId(), userId: currentUser.id, name: currentUser.name, avatar: currentUser.avatar, text, ts: Date.now(), likes: 0 };
+    comment.replies.push(newReply);
+    save();
+    render();
+  }
+
+  // المشاركة
+  function shareComment(id) {
+    const comment = state.comments.find(c => c.id === id);
+    if (!comment) return;
+    const url = `${location.origin}${location.pathname}#${id}`;
+    navigator.clipboard.writeText(url).then(() => {
+      alert('رابط التعليق تم نسخه إلى الحافظة!');
+    }, err => {
+      alert('فشل نسخ الرابط. الرجاء نسخ الرابط يدويًا: ' + url);
+    });
+  }
+
+  // الحذف
+  function tryDeleteComment(id) {
+    if (!confirm('هل أنت متأكد من حذف هذا التعليق؟')) return;
+    const comments = state.comments.filter(c => c.id !== id);
+    state.comments = comments;
+    save();
+    render();
+  }
+
+  // الوضع المظلم
+  function toggleMode() {
+    state.dark = !state.dark;
+    save();
+    if (state.dark) document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  }
+
+  // الملف الشخصي
+  function showProfile() {
+    $('profileModal').style.display = 'flex';
+    const name = currentUser.name || '';
+    const avatar = currentUser.avatar || '';
+    $('profileName').value = name;
+    $('profileAvatarWrap').innerHTML = avatar ? `<img src="${avatar}" class="avatar-img" alt="avatar">` : `<div class="avatar-sm">${escapeHtml(name[0])}</div>`;
+  }
+  function closeProfile() {
+    $('profileModal').style.display = 'none';
+  }
+  $('saveProfile').onclick = function () {
+    const name = $('profileName').value.trim();
+    if (name) currentUser.name = name;
+    save();
+    closeProfile();
+    render();
+  }
+
+  // دعم اللغة وتبديل الاتجاه
+  let lang = localStorage.getItem('comments_lang') || 'ar';
+
+  function toggleLang() {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    localStorage.setItem('comments_lang', lang);
+    updateLangUI();
+  }
+
+  function updateLangUI() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+    if (lang === 'ar') {
+      $('title').textContent = 'صفحة التعليقات';
+      $('subtitle').textContent = 'شارك رأيك، وكن جزءًا من المحادثة';
+      $('profileBtn').textContent = 'الملف الشخصي';
+      $('langBtn').textContent = 'English';
+      $('commentText').placeholder = 'اكتب تعليقك هنا...';
+      $('postBtn').textContent = 'إرسال';
+      $('clearBtn').textContent = 'مسح';
+      $('commentsLabel').textContent = 'تعليقات';
+      $('activeLabel').textContent = 'نشط اليوم';
+      $('tagsLabel').textContent = 'الوسوم';
+      $('tag1').textContent = 'ملاحظات';
+      $('tag2').textContent = 'مشكلة';
+      $('tag3').textContent = 'فكرة';
+      $('tipsLabel').textContent = 'نصائح';
+      $('tipsList').innerHTML = '<li>حافظ على الاحترام</li><li>كن واضحًا ومختصرًا</li><li>استخدم الردود للمتابعة</li>';
+      $('profileTitle').textContent = 'الملف الشخصي';
+      $('profilePicLabel').textContent = 'تغيير الصورة';
+      $('saveProfile').textContent = 'حفظ';
+      $('closeProfileBtn').textContent = 'إغلاق';
+      $('profileNote').textContent = 'يمكنك أيضًا تسجيل الدخول عبر API (تجريبي).';
+      $('uploadLabel').textContent = 'رفع صورة';
+    } else {
+      $('title').textContent = 'Comments Page';
+      $('subtitle').textContent = 'Share your opinion and join the conversation';
+      $('profileBtn').textContent = 'Profile';
+      $('langBtn').textContent = 'العربية';
+      $('commentText').placeholder = 'Write your comment here...';
+      $('postBtn').textContent = 'Post';
+      $('clearBtn').textContent = 'Clear';
+      $('commentsLabel').textContent = 'Comments';
+      $('activeLabel').textContent = 'Active Today';
+      $('tagsLabel').textContent = 'Tags';
+      $('tag1').textContent = 'Feedback';
+      $('tag2').textContent = 'Bug';
+      $('tag3').textContent = 'Idea';
+      $('tipsLabel').textContent = 'Tips';
+      $('tipsList').innerHTML = '<li>Keep it respectful</li><li>Be clear and concise</li><li>Use replies for follow-ups</li>';
+      $('profileTitle').textContent = 'Profile';
+      $('profilePicLabel').textContent = 'Change photo';
+      $('saveProfile').textContent = 'Save';
+      $('closeProfileBtn').textContent = 'Close';
+      $('profileNote').textContent = 'You can also login via API (demo).';
+      $('uploadLabel').textContent = 'Upload photo';
+    }
+  }
+
+  // ربط الزر
+  $('langBtn').onclick = toggleLang;
+
+  // عند التحميل
+  updateLangUI();
+
+  // التحميل الأولي
+  load();
+  seed();
+  render();
+</script>
+</body>
+
+</html> */

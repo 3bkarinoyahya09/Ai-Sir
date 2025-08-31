@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختيار الشعبة - تأثيرات</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #e6f0ff;
+      --text-light: #003366;
+      --nav-bg-light: #2563eb;
+      --form-bg-light: #fff;
+      --btn-bg-light: #2563eb;
+      --btn-hover-bg-light: #174ea6;
+
+      --bg-dark: #101624;
+      --text-dark: #e6eef8;
+      --nav-bg-dark: #181f2e;
+      --form-bg-dark: #181f2e;
+      --btn-bg-dark: #3b82f6;
+      --btn-hover-bg-dark: #2563eb;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-light);
+      color: var(--text-light);
+      transition: background 0.3s, color 0.3s;
+      min-height: 100vh;
+      direction: rtl;
+    }
+
+    body.dark {
+      background: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--nav-bg-light);
+      color: #fff;
+      padding: 12px 18px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.10);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      opacity: 0;
+      transform: translateY(-40px);
+      transition: all 1s cubic-bezier(.4, .2, .2, 1);
+      flex-wrap: wrap;
+    }
+
+    body.dark nav {
+      background: var(--nav-bg-dark);
+    }
+
+    nav.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .actions button,
+    .back-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: var(--btn-bg-light);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      font-size: 15px;
+    }
+
+    .actions button:hover,
+    .back-btn:hover {
+      background: var(--btn-hover-bg-light);
+      transform: scale(1.05);
+    }
+
+    body.dark .actions button,
+    body.dark .back-btn {
+      background: var(--btn-bg-dark);
+    }
+
+    body.dark .actions button:hover,
+    body.dark .back-btn:hover {
+      background: var(--btn-hover-bg-dark);
+    }
+
+    .form-container {
+      max-width: 400px;
+      margin: 60px auto 0 auto;
+      background: var(--form-bg-light);
+      padding: 28px 18px 22px 18px;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.10);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s cubic-bezier(.4, .2, .2, 1);
+    }
+
+    body.dark .form-container {
+      background: var(--form-bg-dark);
+    }
+
+    .form-container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-container h2 {
+      margin-bottom: 24px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin: 18px 0;
+      font-size: 18px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s cubic-bezier(.4, .2, .2, 1);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    .form-group.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .form-group input[type="radio"] {
+      accent-color: var(--btn-bg-light);
+      width: 20px;
+      height: 20px;
+    }
+
+    body.dark .form-group input[type="radio"] {
+      accent-color: var(--btn-bg-dark);
+    }
+
+    button[type="submit"],
+    #back-btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 18px;
+      background: var(--btn-bg-light);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s cubic-bezier(.4, .2, .2, 1);
+      margin-left: 8px;
+      margin-right: 8px;
+      display: inline-block;
+    }
+
+    button[type="submit"].show,
+    #back-btn.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button[type="submit"]:hover,
+    #back-btn:hover {
+      background: var(--btn-hover-bg-light);
+      transform: scale(1.07);
+    }
+
+    body.dark button[type="submit"],
+    body.dark #back-btn {
+      background: var(--btn-bg-dark);
+    }
+
+    body.dark button[type="submit"]:hover,
+    body.dark #back-btn:hover {
+      background: var(--btn-hover-bg-dark);
+    }
+
+    @media (max-width: 600px) {
+      .form-container {
+        max-width: 98vw;
+        margin: 32px auto 0 auto;
+        padding: 18px 6vw 18px 6vw;
+        border-radius: 10px;
+      }
+
+      nav {
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 6vw;
+      }
+
+      nav a {
+        font-size: 15px;
+        margin: 0 6px;
+      }
+
+      .actions button,
+      .back-btn {
+        font-size: 14px;
+        padding: 7px 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div>
+      <a href="comments.html">Comments</a>
+      <a href="about.html">About Us</a>
+      <a href="sign in.html">Sign In</a>
+      <a href="to do list .html">To Do List</a>
+      <a href="index.html">main</a>
+      <a href="games.html">games</a>
+      <button class="back-btn" type="button" id="nav-back-btn">← رجوع</button>
+    </div>
+    <div class="actions">
+      <button id="toggleLangBtn">🌐</button>
+      <button id="toggleModeBtn">🌓</button>
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h2 id="form-title">اختر التخصص</h2>
+    <form id="shobaForm">
+      <div class="form-group">
+        <input type="radio" id="riyadah" name="shoba" value="riyadah" required />
+        <label for="riyadah" id="label-riyadah">رياضة</label>
+      </div>
+      <div class="form-group">
+        <input type="radio" id="oloom" name="shoba" value="oloom" />
+        <label for="oloom" id="label-oloom">علوم</label>
+      </div>
+      <button type="submit" id="submit-btn">تأكيد</button>
+      <button type="button" id="back-btn">رجوع</button>
+    </form>
+  </div>
+
+  <script>
+    const body = document.body;
+    const toggleBtn = document.getElementById('toggleModeBtn');
+    const toggleLangBtn = document.getElementById('toggleLangBtn');
+    const formTitle = document.getElementById('form-title');
+    const labelRiyadah = document.getElementById('label-riyadah');
+    const labelOloom = document.getElementById('label-oloom');
+    const submitBtn = document.getElementById('submit-btn');
+    const backBtn = document.getElementById('back-btn');
+    const navBackBtn = document.getElementById('nav-back-btn');
+    const form = document.getElementById('shobaForm');
+
+    let mode = localStorage.getItem('mode') || 'light';
+    let lang = localStorage.getItem('lang') || 'ar';
+
+    function setMode(newMode) {
+      body.classList.remove('light', 'dark');
+      body.classList.add(newMode);
+      mode = newMode;
+      localStorage.setItem('mode', mode);
+    }
+    function setLang(newLang) {
+      body.classList.toggle('en', newLang === 'en');
+      lang = newLang;
+      localStorage.setItem('lang', lang);
+      body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      updateTexts();
+    }
+    function updateTexts() {
+      if (lang === 'ar') {
+        formTitle.textContent = 'اختر التخصص';
+        labelRiyadah.textContent = 'رياضة';
+        labelOloom.textContent = 'علوم';
+        submitBtn.textContent = 'تأكيد';
+        backBtn.textContent = 'رجوع';
+        navBackBtn.textContent = '← رجوع';
+        toggleLangBtn.textContent = 'English';
+      } else {
+        formTitle.textContent = 'Select Major';
+        labelRiyadah.textContent = 'Math';
+        labelOloom.textContent = 'Science';
+        submitBtn.textContent = 'Submit';
+        backBtn.textContent = 'Back';
+        navBackBtn.textContent = '← Back';
+        toggleLangBtn.textContent = 'العربية';
+      }
+    }
+
+    setMode(mode);
+    setLang(lang);
+
+    toggleBtn.onclick = () => setMode(mode === 'light' ? 'dark' : 'light');
+    toggleLangBtn.onclick = () => setLang(lang === 'ar' ? 'en' : 'ar');
+
+    // زر رجوع في النموذج
+    backBtn.onclick = () => history.back();
+    // زر رجوع في النافبار
+    navBackBtn.onclick = () => history.back();
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const choice = document.querySelector('input[name="shoba"]:checked');
+      if (!choice) return;
+      if (choice.value === "riyadah") {
+        window.location.href = "3ث رياضة .html";
+      } else if (choice.value === "oloom") {
+        window.location.href = "3ث ادبي.html";
+      }
+    };
+
+    // تحريك العناصر عند التحميل
+    setTimeout(() => {
+      document.querySelector('nav').classList.add('show');
+      document.querySelector('.form-container').classList.add('show');
+      document.querySelectorAll('.form-group').forEach((el, i) => {
+        setTimeout(() => el.classList.add('show'), 400 + i * 250);
+      });
+      setTimeout(() => submitBtn.classList.add('show'), 900);
+      setTimeout(() => backBtn.classList.add('show'), 1100);
+    }, 300);
+  </script>
+</body>
+
+</html>

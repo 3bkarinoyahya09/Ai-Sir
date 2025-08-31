@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">2 ثانوي أدبي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --nav-bg: #2563eb;
+            --btn-bg: #3b82f6;
+            --btn-text: #ffffff;
+            --card-bg: #fff;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #f8fbff, #e3f2fd);
+            color: #222;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: #fff;
+        }
+
+        body.dark-mode nav {
+            background: linear-gradient(90deg, #111, #222);
+        }
+
+        body.dark-mode .subject {
+            background: #222;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        body.dark-mode .subject a {
+            background: #555;
+        }
+
+        body.dark-mode .subject a:hover {
+            background: #777;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, var(--nav-bg), #1e3a8a);
+            padding: 12px 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .nav-logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffeb3b;
+        }
+
+        nav .actions button,
+        nav .back-btn {
+            padding: 6px 10px;
+            margin-left: 5px;
+            border: none;
+            background: white;
+            color: #2563eb;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        nav .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .subject {
+            background: var(--card-bg);
+            margin: 15px;
+            padding: 20px;
+            width: 260px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .subject:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .subject img {
+            width: 60px;
+            margin-bottom: 10px;
+        }
+
+        .subject h3 {
+            margin: 10px 0;
+            color: #2563eb;
+        }
+
+        .subject a {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .subject a:hover {
+            background: #1e3a8a;
+            transform: scale(1.05);
+        }
+
+        .telegram-bot {
+            position: fixed;
+            bottom: 20px;
+            right: 20px; /* افتراضي عربي */
+            z-index: 999;
+        }
+
+        .telegram-bot img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s, box-shadow 0.3s;
+        }
+
+        .telegram-bot img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.5);
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- النافبار -->
+    <nav>
+        <div class="nav-logo">📚 الثانوية العامة</div>
+        <div class="nav-links">
+            <a href="comments.html">التعليقات</a>
+            <a href="about.html">عن المنصة</a>
+            <a href="sign in.html">تسجيل الدخول</a>
+            <a href="to do list .html">قائمة المهام</a>
+            <a href="games.html">الألعاب</a>
+            <button class="back-btn" onclick="goBack()">← رجوع</button>
+        </div>
+        <div class="actions">
+            <button id="langBtn">English</button>
+            <button id="modeBtn">🌓</button>
+        </div>
+    </nav>
+
+    <!-- المواد -->
+    <div class="container">
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/3113/3113478.png">
+            <h3>اللغة العربية</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/3135/3135810.png">
+            <h3>اللغة الإنجليزية</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/197/197560.png">
+            <h3>اللغة الفرنسية</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/3022/3022034.png">
+            <h3>التاريخ</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png">
+            <h3>الجغرافيا</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/3176/3176366.png">
+            <h3>الفلسفة والمنطق</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/1256/1256650.png">
+            <h3>علم النفس والاجتماع</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="">
+            <h3>التربية الدينية</h3><a href="#">عرض الدروس</a>
+        </div>
+        <div class="subject"><img src="https://cdn-icons-png.flaticon.com/512/4151/4151487.png">
+            <h3>التربية الوطنية</h3><a href="#">عرض الدروس</a>
+        </div>
+    </div>
+
+        <a href="https://t.me/Ai_sir2_bot" target="_blank" class="telegram-bot">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram Bot">
+    </a>
+
+    <script>
+        function goBack() { window.history.back(); }
+        function toggleMode() {
+            document.body.classList.toggle('dark-mode');
+            document.getElementById('modeBtn').textContent =
+                document.body.classList.contains('dark-mode') ? '☀️' : '🌓';
+            localStorage.setItem('prefers-dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+        }
+        let currentLang = document.documentElement.lang || 'ar';
+        function toggleLanguage() {
+            currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').textContent = (currentLang === 'ar') ? 'English' : 'عربي';
+
+            let subjects = document.querySelectorAll('.subject h3');
+            let links = document.querySelectorAll('.subject a');
+
+            if (currentLang === 'ar') {
+                document.getElementById('pageTitle').textContent = '2 ثانوي أدبي';
+                subjects[0].textContent = "اللغة العربية";
+                subjects[1].textContent = "اللغة الإنجليزية";
+                subjects[2].textContent = "اللغة الفرنسية";
+                subjects[3].textContent = "التاريخ";
+                subjects[4].textContent = "الجغرافيا";
+                subjects[5].textContent = "الفلسفة والمنطق";
+                subjects[6].textContent = "علم النفس والاجتماع";
+                subjects[7].textContent = "التربية الدينية";
+                subjects[8].textContent = "التربية الوطنية";
+                links.forEach(btn => btn.textContent = "عرض الدروس");
+            } else {
+                document.getElementById('pageTitle').textContent = '2nd Secondary Literary';
+                subjects[0].textContent = "Arabic Language";
+                subjects[1].textContent = "English Language";
+                subjects[2].textContent = "French Language";
+                subjects[3].textContent = "History";
+                subjects[4].textContent = "Geography";
+                subjects[5].textContent = "Philosophy & Logic";
+                subjects[6].textContent = "Psychology & Sociology";
+                subjects[7].textContent = "Religion";
+                subjects[8].textContent = "National Education";
+                links.forEach(btn => btn.textContent = "View Lessons");
+            }
+            localStorage.setItem('lang', currentLang);
+        }
+        // تحميل الإعدادات
+        (function () {
+            if (localStorage.getItem('lang')) {
+                currentLang = localStorage.getItem('lang');
+                toggleLanguage();
+            }
+            if (localStorage.getItem('prefers-dark') === '1') {
+                document.body.classList.add('dark-mode');
+                document.getElementById('modeBtn').textContent = '☀️';
+            }
+        })();
+        document.getElementById('langBtn').onclick = toggleLanguage;
+        document.getElementById('modeBtn').onclick = toggleMode;
+    </script>
+</body>
+
+</html>

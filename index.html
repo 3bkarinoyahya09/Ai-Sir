@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Sir </title>
+    <style>
+        :root {
+            --bg-color: #f6f9ff;
+            --text-color: #0f172a;
+            --nav-bg: #2563eb;
+            --btn-bg: #3b82f6;
+            --btn-text: white;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--nav-bg);
+            padding: 10px;
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .buttons {
+            margin-top: 50px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 10px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            background-color: var(--btn-bg);
+            color: var(--btn-text);
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .dark-mode {
+            --bg-color: #1e293b;
+            --text-color: #f1f5f9;
+            --nav-bg: #0f172a;
+            --btn-bg: #334155;
+            --btn-text: #f1f5f9;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div>
+            <a href="comments.html">Comments</a>
+            <a href="about.html">About Us</a>
+            <a href="sign in.html">Sign In</a>
+            <a href="to do list .html">To Do List</a>
+            <a href="index.html">main</a>
+            <a href="games.html">games</a>
+        </div>
+        <div>
+            <button onclick="toggleLanguage()">🌐</button>
+            <button onclick="toggleMode()">🌓</button>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1>منصة تعليمية</h1>
+        <p>
+            هذه المنصة التعليمية تهدف إلى توفير محتوى دراسي شامل للطلاب في المرحلة الثانوية،
+            حيث يمكن للطلاب الوصول إلى شروحات الدروس، أوراق العمل، والتدريبات التفاعلية
+            لمساعدتهم على التفوق والنجاح.
+        </p>
+
+        <div class="buttons">
+            <button onclick="location.href='1ُث.html'">أولى ثانوي</button>
+            <button onclick="location.href='علمي ولا ادبي.html'">ثانية ثانوي</button>
+            <button onclick="location.href='علمي ولا ادبي 3e .html'">ثالثة ثانوي</button>
+        </div>
+    </div>
+        
+    <div class="chatbot">
+        <!-- تحميل CSS الأصلي -->
+        <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+
+        <!-- تخصيص الثيم + دعم RTL -->
+        <style>
+            :root {
+                --chat--color-primary: #1e3a8a;
+                /* أزرق رئيسي */
+                --chat--color-primary-shade-50: #1e40af;
+                --chat--color-primary-shade-100: #1e429f;
+
+
+                --chat--color-secondary: #0f172a;
+                /* خلفية المستخدم */
+                --chat--color-secondary-shade-50: #1e293b;
+
+
+                --chat--color-white: #ffffff;
+                --chat--color-light: #1a1a1a;
+                --chat--color-light-shade-50: #111827;
+                --chat--color-light-shade-100: #1f2937;
+
+
+                --chat--color-medium: #2c2c2c;
+                --chat--color-dark: #000000;
+
+
+                --chat--message--bot--background: var(--chat--color-primary);
+                --chat--message--bot--color: var(--chat--color-white);
+                --chat--message--user--background: var(--chat--color-secondary);
+                --chat--message--user--color: var(--chat--color-white);
+
+
+                --chat--toggle--background: var(--chat--color-primary);
+                --chat--toggle--hover--background: var(--chat--color-primary-shade-50);
+                --chat--toggle--active--background: var(--chat--color-primary-shade-100);
+                --chat--toggle--color: var(--chat--color-white);
+
+
+                --chat--header--background: var(--chat--color-dark);
+                --chat--header--color: var(--chat--color-white);
+            }
+
+
+            /* دعم الاتجاه RTL */
+            #n8n-chat,
+            .n8n-chat-container,
+            .n8n-chat-bubble,
+            .n8n-chat-user-bubble,
+            .n8n-chat-footer input {
+                direction: rtl !important;
+                text-align: right !important;
+                font-family: 'Tajawal', sans-serif;
+            }
+        </style>
+
+
+        <!-- كود التفعيل -->
+        <script type="module">
+            import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+
+            createChat({
+                webhookUrl: 'https://primary-n8n-ceea.up.railway.app/webhook/66a7f423-c00a-4185-8141-9f08fd31bf2c/chat',
+                defaultLanguage: 'ar',
+                initialMessages: [
+                    'ازيك 👋',
+                    'معك مستر محسن , ازاي اساعدك النهارده؟'
+                ],
+                i18n: {
+                    ar: {
+                        title: 'أهلا بيك 👋',
+                        subtitle: 'ابدأ المحادثة، متواجدين على مدار الساعة لخدمتك.',
+                        inputPlaceholder: 'اكتب سؤالك...',
+                        getStarted: 'بدء المحادثة'
+                    }
+                }
+            });
+        </script>
+    </div>
+
+    <script>
+        function toggleMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        function toggleLanguage() {
+            let lang = document.documentElement.lang;
+            if (lang === 'ar') {
+                document.documentElement.lang = 'en';
+                document.documentElement.dir = 'ltr';
+                document.querySelector('h1').innerText = "Educational Platform - First Secondary Grade";
+                document.querySelector('p').innerText = "This educational platform aims to provide comprehensive study content for high school students, including lesson explanations, worksheets, and interactive exercises to help them excel and succeed.";
+                document.querySelectorAll('.buttons button')[0].innerText = "First Secondary";
+                document.querySelectorAll('.buttons button')[1].innerText = "Second Secondary";
+                document.querySelectorAll('.buttons button')[2].innerText = "Third Secondary";
+            } else {
+                document.documentElement.lang = 'ar';
+                document.documentElement.dir = 'rtl';
+                document.querySelector('h1').innerText = "منصة تعليمية - الصف الأول الثانوي";
+                document.querySelector('p').innerText = "هذه المنصة التعليمية تهدف إلى توفير محتوى دراسي شامل للطلاب في المرحلة الثانوية، حيث يمكن للطلاب الوصول إلى شروحات الدروس، أوراق العمل، والتدريبات التفاعلية لمساعدتهم على التفوق والنجاح.";
+                document.querySelectorAll('.buttons button')[0].innerText = "أولى ثانوي";
+                document.querySelectorAll('.buttons button')[1].innerText = "ثانية ثانوي";
+                document.querySelectorAll('.buttons button')[2].innerText = "ثالثة ثانوي";
+            }
+        }
+    </script>
+</body>
+
+</html>

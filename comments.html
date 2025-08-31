@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title id="pageTitle"> comments</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --nav-bg: #2563eb;
+      --btn-bg: #3b82f6;
+      --btn-text: #ffffff;
+      --text-color: #0f172a;
+    }
+
+    body {
+      background: #f6f9ff;
+      min-height: 100vh;
+      margin: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    body.dark-mode {
+      background: #101624;
+      color: #e6eef8;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--nav-bg);
+      padding: 12px 16px;
+      color: #fff;
+      flex-wrap: wrap;
+      width: 100vw;
+      box-sizing: border-box;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    nav .actions button,
+    nav .back-btn {
+      padding: 8px 10px;
+      margin-left: 8px;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: bold;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    nav .actions button:hover,
+    nav .back-btn:hover {
+      transform: scale(1.05);
+      background-color: #2563eb;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+      max-width: 380px;
+      width: 100%;
+      padding: 36px 24px 28px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    body.dark-mode .card {
+      background: #181f2e;
+      color: #e6eef8;
+    }
+
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #2563eb;
+    }
+
+    body.dark-mode .card h2 {
+      color: #a5b4fc;
+    }
+
+    .card p {
+      margin: 0 0 18px 0;
+      color: #0f172a;
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    body.dark-mode .card p {
+      color: #e6eef8;
+    }
+
+    .discord-btn {
+      background: #5865F2;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 14px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(88, 101, 242, 0.12);
+      transition: background 0.2s;
+      width: 100%;
+      text-decoration: none;
+      display: inline-block;
+      letter-spacing: 1px;
+    }
+
+    .discord-btn:hover {
+      background: #4752c4;
+    }
+
+    @media (max-width: 500px) {
+      .card {
+        padding: 18px 8px 18px 8px;
+        max-width: 98vw;
+        margin-top: 24px;
+      }
+
+      .card h2 {
+        font-size: 1.2rem;
+      }
+
+      .discord-btn {
+        font-size: 1rem;
+      }
+
+      nav {
+        padding: 10px 6vw;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div>
+      <a href="comments.html">Comments</a>
+      <a href="about.html">About Us</a>
+      <a href="sign in.html">Sign In</a>
+      <a href="to do list .html">To Do List</a>
+      <a href="index.html">main</a>
+      <a href="games.html">games</a>
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </div>
+    <div class="actions">
+      <button onclick="toggleLanguage()" id="langBtn">English</button>
+      <button onclick="toggleMode()" id="modeBtn">🌓</button>
+    </div>
+  </nav>
+  <div class="card">
+    <h2 id="discordTitle">انضم إلى سيرفر الديسكورد الخاص بنا</h2>
+    <p id="discordDesc">للدردشة، الدعم، والمجتمع التعليمي. اضغط على الزر بالأسفل للانضمام مباشرة!</p>
+    <a class="discord-btn" id="discordBtn" href="https://discord.gg/JVy9kuc7" target="_blank" rel="noopener">انضم
+      الآن</a>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+    function toggleMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('prefers-dark', document.body.classList.contains('dark-mode') ? '1' : '0');
+      document.getElementById('modeBtn').textContent =
+        document.body.classList.contains('dark-mode') ? '☀️' : '🌓';
+    }
+    (function () {
+      if (localStorage.getItem('prefers-dark') === '1') {
+        document.body.classList.add('dark-mode');
+        document.getElementById('modeBtn').textContent = '☀️';
+      }
+    })();
+
+    let currentLang = document.documentElement.lang || 'ar';
+    function toggleLanguage() {
+      currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+      localStorage.setItem('lang', currentLang);
+      document.getElementById('langBtn').textContent = (currentLang === 'ar') ? 'English' : 'عربي';
+      // تغيير النصوص حسب اللغة
+      if (currentLang === 'ar') {
+        document.getElementById('pageTitle').textContent = 'انضم إلى سيرفر الديسكورد';
+        document.getElementById('discordTitle').textContent = 'انضم إلى سيرفر الديسكورد الخاص بنا';
+        document.getElementById('discordDesc').textContent = 'للدردشة، الدعم، والمجتمع التعليمي. اضغط على الزر بالأسفل للانضمام مباشرة!';
+        document.getElementById('discordBtn').textContent = 'انضم الآن';
+      } else {
+        document.getElementById('pageTitle').textContent = 'Join our Discord server';
+        document.getElementById('discordTitle').textContent = 'Join our Discord server';
+        document.getElementById('discordDesc').textContent = 'For chat, support, and our learning community. Click the button below to join now!';
+        document.getElementById('discordBtn').textContent = 'Join Now';
+      }
+    }
+    (function () {
+      const savedLang = localStorage.getItem('lang');
+      if (savedLang) {
+        currentLang = savedLang;
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+        document.getElementById('langBtn').textContent = (currentLang === 'ar') ? 'English' : 'عربي';
+        // تحديث النصوص عند التحميل
+        if (currentLang === 'ar') {
+          document.getElementById('pageTitle').textContent = 'انضم إلى سيرفر الديسكورد';
+          document.getElementById('discordTitle').textContent = 'انضم إلى سيرفر الديسكورد الخاص بنا';
+          document.getElementById('discordDesc').textContent = 'للدردشة، الدعم، والمجتمع التعليمي. اضغط على الزر بالأسفل للانضمام مباشرة!';
+          document.getElementById('discordBtn').textContent = 'انضم الآن';
+        } else {
+          document.getElementById('pageTitle').textContent = 'Join our Discord server';
+          document.getElementById('discordTitle').textContent = 'Join our Discord server';
+          document.getElementById('discordDesc').textContent = 'For chat, support, and our learning community. Click the button below to join now!';
+          document.getElementById('discordBtn').textContent = 'Join Now';
+        }
+      }
+    })();
+  </script>
+</body>
+
+</html>

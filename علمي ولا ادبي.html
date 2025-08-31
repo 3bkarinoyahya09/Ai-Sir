@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>اختيار الشعبة - تأثيرات</title>
+  <style>
+    :root {
+      --bg-light: #e6f0ff;
+      --text-light: #003366;
+      --nav-bg-light: #0059b3;
+      --form-bg-light: #f9f9f9;
+      --btn-bg-light: #333333;
+      --btn-hover-bg-light: #555555;
+
+      --bg-dark: #001a4d;
+      --text-dark: #cce0ff;
+      --nav-bg-dark: #003366;
+      --form-bg-dark: #1e1e1e;
+      --btn-bg-dark: #555555;
+      --btn-hover-bg-dark: #777777;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s, color 0.3s;
+      background: linear-gradient(120deg, #f6f9ff, #e0f2fe, #f6f9ff);
+      background-size: 300% 300%;
+      animation: bgMove 10s infinite alternate ease-in-out;
+      color: var(--text-light);
+      direction: rtl;
+    }
+
+    body.dark {
+      background: linear-gradient(120deg, #000, #002b80, #000);
+      color: var(--text-dark);
+    }
+
+    @keyframes bgMove {
+      0% {
+        background-position: left;
+      }
+
+      100% {
+        background-position: right;
+      }
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: var(--nav-bg-light);
+      padding: 10px 20px;
+      color: white;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    body.dark nav {
+      background-color: var(--nav-bg-dark);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .actions button,
+    #back-btn {
+      padding: 8px 12px;
+      margin-left: 6px;
+      border: none;
+      cursor: pointer;
+      border-radius: 8px;
+      background-color: var(--btn-bg-light);
+      color: white;
+      font-weight: bold;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    body.dark .actions button,
+    body.dark #back-btn {
+      background-color: var(--btn-bg-dark);
+    }
+
+    .actions button:hover,
+    #back-btn:hover {
+      transform: scale(1.05);
+      background-color: var(--btn-hover-bg-light);
+    }
+
+    body.dark .actions button:hover,
+    body.dark #back-btn:hover {
+      background-color: var(--btn-hover-bg-dark);
+    }
+
+    .form-container {
+      max-width: 400px;
+      margin: 80px auto;
+      background: var(--form-bg-light);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+      text-align: center;
+      transition: background-color 0.3s;
+    }
+
+    body.dark .form-container {
+      background: var(--form-bg-dark);
+    }
+
+    .form-container h2 {
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin: 15px 0;
+      font-size: 18px;
+    }
+
+    button[type="submit"],
+    #back-btn {
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 15px;
+      border: none;
+      background: var(--btn-bg-light);
+      color: white;
+      transition: 0.3s;
+    }
+
+    body.dark button[type="submit"],
+    body.dark #back-btn {
+      background: var(--btn-bg-dark);
+    }
+
+    button[type="submit"]:hover,
+    #back-btn:hover {
+      transform: scale(1.07);
+      background: var(--btn-hover-bg-light);
+    }
+
+    body.dark button[type="submit"]:hover,
+    body.dark #back-btn:hover {
+      background: var(--btn-hover-bg-dark);
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div>
+      <a href="comments.html">Comments</a>
+      <a href="about.html">About Us</a>
+      <a href="sign in.html">Sign In</a>
+      <a href="to do list .html">To Do List</a>
+      <a href="index.html">Main</a>
+      <a href="games.html">Games</a>
+      <button id="back-btn" onclick="history.back()">← رجوع</button>
+    </div>
+    <div class="actions">
+      <button id="toggleLangBtn">🌐 English</button>
+      <button id="toggleModeBtn">🌓</button>
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h2 id="form-title">اختر الشعبة</h2>
+    <form id="shobaForm">
+      <div class="form-group">
+        <input type="radio" id="adabi" name="shoba" value="adabi" required />
+        <label for="adabi" id="label-adabi">أدبي</label>
+      </div>
+      <div class="form-group">
+        <input type="radio" id="elmy" name="shoba" value="elmy" />
+        <label for="elmy" id="label-elmy">علمي</label>
+      </div>
+      <button type="submit" id="submit-btn">تأكيد</button>
+    </form>
+  </div>
+
+  <script>
+    const body = document.body;
+    const toggleBtn = document.getElementById('toggleModeBtn');
+    const toggleLangBtn = document.getElementById('toggleLangBtn');
+    const formTitle = document.getElementById('form-title');
+    const labelAdabi = document.getElementById('label-adabi');
+    const labelElmy = document.getElementById('label-elmy');
+    const submitBtn = document.getElementById('submit-btn');
+    const backBtn = document.getElementById('back-btn');
+    const form = document.getElementById('shobaForm');
+
+    let mode = localStorage.getItem('mode') || 'light';
+    let lang = localStorage.getItem('lang') || 'ar';
+
+    function setMode(newMode) {
+      body.classList.remove('light', 'dark');
+      body.classList.add(newMode);
+      mode = newMode;
+      localStorage.setItem('mode', mode);
+    }
+
+    function setLang(newLang) {
+      body.classList.toggle('en', newLang === 'en');
+      lang = newLang;
+      localStorage.setItem('lang', lang);
+      body.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+      document.documentElement.lang = lang;
+      updateTexts();
+    }
+
+    function updateTexts() {
+      if (lang === 'ar') {
+        formTitle.textContent = 'اختر الشعبة';
+        labelAdabi.textContent = 'أدبي';
+        labelElmy.textContent = 'علمي';
+        submitBtn.textContent = 'تأكيد';
+        backBtn.textContent = '← رجوع';
+        toggleLangBtn.textContent = '🌐 English';
+      } else {
+        formTitle.textContent = 'Select Your Stream';
+        labelAdabi.textContent = 'Literary';
+        labelElmy.textContent = 'Scientific';
+        submitBtn.textContent = 'Submit';
+        backBtn.textContent = '← Back';
+        toggleLangBtn.textContent = '🌐 العربية';
+      }
+    }
+
+    // Initialize
+    setMode(mode);
+    setLang(lang);
+
+    toggleBtn.onclick = () => setMode(mode === 'light' ? 'dark' : 'light');
+    toggleLangBtn.onclick = () => setLang(lang === 'ar' ? 'en' : 'ar');
+
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const choice = document.querySelector('input[name="shoba"]:checked').value;
+      if (choice === "adabi") { window.location.href = "2ث ادبي.html"; }
+      else if (choice === "elmy") { window.location.href = "2ث علمي.html"; }
+    };
+  </script>
+</body>
+
+</html>
